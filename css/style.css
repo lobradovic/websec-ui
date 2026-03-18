@@ -57,6 +57,11 @@ button {
     font-weight: bold;
     cursor: pointer;
 }
+#loginBtn:disabled
+{
+    background-color: hotpink;
+    cursor: not-allowed;
+}
 
 button:hover {
     background: #4338ca;
@@ -91,6 +96,7 @@ button:hover {
     border-radius: 20px;
     background: #ef4444;
 }
+
 
 .logout-btn:hover {
     background: #dc2626;

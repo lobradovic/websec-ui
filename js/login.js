@@ -1,6 +1,7 @@
-if (getToken()) {
-    window.location.href = "app.html";
-}
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const loginButton = document.getElementById("loginBtn");
+const error = document.getElementById("error");
 
 async function login() {
 
@@ -13,13 +14,37 @@ async function login() {
         })
     });
 
+    const data = await response.json();
+
     if (!response.ok) {
-        error.innerText = "Invalid credentials";
-        return;
+    error.innerText = data.message || "Login failed";
+
+    if (data.locked) {
+        loginButton.disabled = true;
+        loginButton.style.backgroundColor = "hotpink";
+        loginButton.style.cursor = "not-allowed";
+        loginButton.style.opacity = "0.7";
+
+        let seconds = data.remainingSeconds || 0;
+
+        const timer = setInterval(() => {
+            seconds--;
+            error.innerText = `Locked. Try again in ${seconds}s`;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                loginButton.disabled = false;
+                loginButton.style.backgroundColor = "#4f46e5";
+                loginButton.style.cursor = "pointer";
+                loginButton.style.opacity = "1";
+                error.innerText = "";
+            }
+        }, 1000);
     }
 
-    const data = await response.json();
-    setToken(data.accessToken);
+    return;
+    }
 
+    setToken(data.accessToken);
     window.location.href = "app.html";
 }
